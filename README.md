@@ -32,13 +32,13 @@ Search to count failed logins per account:
 index=* EventCode=4625 | stats count by Account_Name | where count > 5
 ```
 
-![Failed logins in Splunk](screenshots/failed-logins.png)
+![Failed logins in Splunk](failed-logins.png)
 
 ## The Alert
 
 I saved the search as a scheduled alert that runs every 5 minutes (cron `*/5 * * * *`) over the last 15 minutes, triggering when any account crosses the failed-login threshold. Severity: High.
 
-![Triggered alert](screenshots/triggered-alert.png)
+![Triggered alert](triggered-alert.png)
 
 ## The Dashboard
 
@@ -48,7 +48,7 @@ A timechart of failed logins per minute. The spikes line up exactly with the two
 index=* EventCode=4625 | timechart span=1m count
 ```
 
-![Brute force dashboard](screenshots/dashboard.png)
+![Brute force dashboard](dashboard.png)
 
 ## What I Learned / Limitations
 
